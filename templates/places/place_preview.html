@@ -1,0 +1,39 @@
+{% load static %}
+<div class="place-preview">
+    <div class="place-image">
+        {% if place.image %}
+            <img src="{{ place.image.url }}" alt="{{ place.name }}">
+        {% else %}
+            <img src="{% static 'places/images/default_place.jpg' %}" alt="{{ place.name }}">
+        {% endif %}
+    </div>
+
+    <div class="place-info">
+        <h3>
+            <a href="{% url 'places:place_detail' place.id %}">{{ place.name }}</a>
+        </h3>
+
+        <p class="description-short">
+            <strong>Опис:</strong>
+            {% if place.description %}
+                {{ place.description|truncatewords:10 }}
+            {% else %}
+                Опис відсутній
+            {% endif %}
+        </p>
+
+        <p><strong>Тип:</strong> {{ place.get_type_display }}</p>
+
+        <p><strong>Локація:</strong>
+            {% if place.location %}
+                {{ place.location }}
+            {% else %}
+                <span class="secret">Secret place</span>
+            {% endif %}
+        </p>
+
+        <p><strong>Рейтинг:</strong> <span class="rating-stars">{{ place.get_rating_stars }}</span></p>
+
+        <p><strong>Додано:</strong> {{ place.created_at|date:"d.m.Y" }}</p>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+{% extends 'places/base.html' %}
+{% load static %}
+
+{% block title %}{{ place.name }} - Мої улюблені місця{% endblock %}
+
+{% block content %}
+<div class="place-detail">
+    <div class="place-header">
+        <h2>{{ place.name }}</h2>
+        <span class="place-type-badge">{{ place.get_type_display }}</span>
+    </div>
+
+    {% if place.image %}
+    <div class="place-main-image">
+        <img src="{{ place.image.url }}" alt="{{ place.name }}" class="detail-image">
+    </div>
+    {% else %}
+    <div class="place-main-image">
+        <img src="{% static 'places/images/default_place.jpg' %}" alt="{{ place.name }}" class="detail-image">
+    </div>
+    {% endif %}
+
+    <div class="place-info-grid">
+        <div class="info-card">
+            <h3>Локація</h3>
+            <p class="info-value">
+                {% if place.location %}
+                    {{ place.location }}
+                {% else %}
+                    <span class="secret">Secret place</span>
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Рейтинг</h3>
+            <p class="info-value rating-stars-large">{{ place.get_rating_stars }}</p>
+            <p class="rating-number">{{ place.rating }} з 5</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Дата додавання</h3>
+            <p class="info-value">{{ place.created_at|date:"d.m.Y" }}</p>
+        </div>
+    </div>
+
+    <div class="place-description-card">
+        <h3>Опис</h3>
+        <div class="description-text">
+            {% if place.description %}
+                {{ place.description|linebreaks }}
+            {% else %}
+                <p class="no-description">Опис відсутній</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <a href="{% url 'places:place_list' %}" class="btn-back">
+            Назад до списку
+        </a>
+        <a href="{% url 'places:add_place' %}" class="btn-add-another">
+            Додати ще місце
+        </a>
+    </div>
+</div>
+{% endblock %}
